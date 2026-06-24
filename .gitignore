@@ -1,0 +1,10 @@
+# ไฟล์ต้นฉบับ HEIC จากไอโฟน (ไม่ต้องอัป เบราว์เซอร์เปิดไม่ได้ และมีไฟล์ .jpg แปลงแล้ว)
+*.HEIC
+*.heic
+
+# เครื่องมือ/ของ local
+.claude/
+server.js
+node_modules/
+.DS_Store
+Thumbs.db

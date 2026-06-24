@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff8ec5" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>For Cheese</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Thai+2:wght@500;600;700;800&family=Itim&family=Mali:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧀</text></svg>" />
+</head>
+<body class="locked">
+
+  <!-- ===== เคอร์เซอร์ประกาย ===== -->
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ===== พื้นหลังเคลื่อนไหว ===== -->
+  <div class="sky" aria-hidden="true">
+    <div class="clouds">
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="cloud c3"></div>
+      <div class="cloud c4"></div>
+    </div>
+    <div class="stars" id="stars"></div>
+    <div class="floaties" id="floaties"></div>
+  </div>
+
+  <!-- ===== ปุ่มควบคุมลอย ===== -->
+  <button id="musicBtn" class="float-btn music-btn" title="เปิด/ปิดเพลง" aria-label="เปิดปิดเพลง">
+    <span class="music-on">🎵</span><span class="music-off">🔇</span>
+  </button>
+
+  <!-- ===== หน้าจอ progress มุมล่าง ===== -->
+  <nav class="dotnav" id="dotnav" aria-hidden="true"></nav>
+
+  <!-- ============================================================= -->
+  <!-- ฉาก 1 : กล่องของขวัญ (Intro Gate)                              -->
+  <!-- ============================================================= -->
+  <section id="gate" class="gate">
+    <div class="gate-inner">
+      <p class="gate-pre">มีของขวัญพิเศษ ส่งมาถึง...</p><br>
+      <h1 class="gate-name">ชีส 🧀</h1>
+      <div class="giftbox" id="giftbox" role="button" tabindex="0" aria-label="กดเปิดของขวัญ">
+        <div class="gift-melody" data-melody></div>
+        <div class="gift-lid">
+          <div class="gift-bow">
+            <span class="bow-l"></span><span class="bow-r"></span><span class="bow-knot"></span>
+          </div>
+        </div>
+        <div class="gift-body">
+          <div class="gift-ribbon-v"></div>
+          <div class="gift-shine"></div>
+        </div>
+        <div class="gift-shadow"></div>
+      </div>
+      <p class="gate-hint">👆 กดที่กล่องเลยน้า ชีส</p>
+    </div>
+    <div class="burst" id="burst" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- ฉาก 2 : Hero                                                   -->
+  <!-- ============================================================= -->
+  <section id="hero" class="section hero reveal">
+    <div class="ribbon-tag">จากนัท 💗 ถึงชีส</div>
+    <div class="melody-big" data-melody></div>
+    <h1 class="hero-title">
+      <span class="hi">ทักทายจ้า</span><br>
+      <span class="big-name">ชีส</span>
+      <span class="sub">คนน่ารักที่สุดในจักรวาล ✨</span>
+    </h1>
+    <p class="hero-desc">นัททำเว็บนี้ขึ้นมาเพื่อชีสคนเดียวเลยน้า<br/>เลื่อนลงไปเรื่อย ๆ มีเซอร์ไพรส์รออยู่เพียบ 💕</p>
+    <div class="counter-card">
+      <span class="counter-label">จำนวนครั้งที่นัทคิดถึงชีสวันนี้</span>
+      <span class="counter-num" id="missCounter">0</span>
+      <span class="counter-unit">…แล้วก็ยังเพิ่มขึ้นเรื่อย ๆ ∞</span>
+    </div>
+    <div class="scroll-cue">เลื่อนลงเลย <span>⌄</span></div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- ฉาก 3 : จดหมายรัก (Typewriter)                                 -->
+  <!-- ============================================================= -->
+  <section id="letter" class="section letter reveal">
+    <h2 class="section-title">💌 จดหมายจากนัท</h2>
+    <div class="envelope-wrap">
+      <div class="paper">
+        <div class="paper-melody" data-melody></div>
+        <p class="paper-to">ถึง ชีสที่นัทรักที่สุด</p>
+        <div class="typed" id="typedLetter"></div>
+        <p class="paper-sign" id="letterSign"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- ฉาก 4 : แกลเลอรี                                               -->
+  <!-- ============================================================= -->
+  <section id="gallery" class="section gallery reveal">
+    <h2 class="section-title">📸 คลังความทรงจำของเรา</h2>
+    <p class="section-sub">ทุกรูปคือช่วงเวลาที่นัทไม่อยากลืมเลย — แตะที่รูปเพื่อดูใหญ่ ๆ</p>
+
+    <!-- coverflow 3D -->
+    <div class="coverflow" id="coverflow">
+      <button class="cf-btn cf-prev" aria-label="ก่อนหน้า">‹</button>
+      <div class="cf-stage" id="cfStage"></div>
+      <button class="cf-btn cf-next" aria-label="ถัดไป">›</button>
+    </div>
+
+    <!-- ผนังรูป masonry -->
+    <div class="photo-wall" id="photoWall"></div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- ฉาก 5 : เกมเก็บหัวใจ                                           -->
+  <!-- ============================================================= -->
+  <section id="game" class="section game reveal">
+    <h2 class="section-title">🕹️ เกมเก็บหัวใจให้ชีส</h2>
+    <p class="section-sub">แตะหัวใจที่ร่วงลงมาให้ครบ <b id="goalText">20</b> ดวง ภายในเวลา แล้วจะมีของขวัญลับโผล่มา!</p>
+    <div class="game-hud">
+      <div class="hud-item">💗 เก็บได้ <span id="score">0</span></div>
+      <div class="hud-item">⏱️ เวลา <span id="time">30</span>s</div>
+      <div class="hud-item best">🏆 สถิติ <span id="best">0</span></div>
+    </div>
+    <div class="game-area" id="gameArea">
+      <button class="big-cute-btn" id="startGame">เริ่มเล่นเลย! 🎮</button>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- ฉาก 6 : Finale                                                 -->
+  <!-- ============================================================= -->
+  <section id="finale" class="section finale reveal">
+    <div class="melody-big dance" data-melody></div>
+    <h2 class="finale-title">รักชีส<br/>ที่สุดในโลกเลย 💗</h2>
+    <p class="finale-text">ขอบคุณที่เป็นชีสของนัทน้า<br/>ขอให้ยิ้มเยอะ ๆ มีความสุขทุกวันเลยนะคนดี 🧀✨</p>
+    <p class="finale-from">— ด้วยรักที่สุด, นัท</p>
+    <button class="big-cute-btn" id="replayBtn">เล่นอีกครั้ง ↺</button>
+  </section>
+
+  <!-- ===== Lightbox ===== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="ปิด">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="รูปก่อนหน้า">‹</button>
+    <figure class="lb-figure"><img id="lbImg" alt="รูปชีส" /></figure>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="รูปถัดไป">›</button>
+    <div class="lb-count" id="lbCount"></div>
+  </div>
+
+  <!-- ===== overlay confetti ทั่วจอ ===== -->
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <script src="js/photos.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

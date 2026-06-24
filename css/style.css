@@ -1,0 +1,359 @@
+/* =========================================================
+   เว็บเซอร์ไพรส์ "ถึงชีส" — ธีม My Melody / สีชมพู
+   ========================================================= */
+:root{
+  --pink-50:#fff0f6;
+  --pink-100:#ffe0ee;
+  --pink-200:#ffd1e3;
+  --pink-300:#ffb3d1;
+  --pink-400:#ff8ec5;
+  --pink-500:#ff5fa2;
+  --pink-600:#ff3d8b;
+  --red-bow:#ff4d6d;
+  --cream:#fffaf6;
+  --ink:#7a3b5d;
+  --ink-soft:#a45c7d;
+  --shadow:rgba(255,95,162,.35);
+  --font-head:'Baloo Thai 2','Mali',cursive;
+  --font-body:'Mali','Itim',sans-serif;
+  --font-cute:'Itim',sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:linear-gradient(180deg,#ffe9f3 0%,#ffd9ec 28%,#ffd0ea 60%,#ffe4f1 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+  cursor:none;
+  min-height:100vh;
+}
+body.locked{overflow:hidden;height:100vh}
+a,button{font-family:inherit}
+img{display:block;max-width:100%}
+
+/* ===== custom scrollbar ===== */
+::-webkit-scrollbar{width:12px}
+::-webkit-scrollbar-track{background:var(--pink-100)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--pink-400),var(--pink-500));border-radius:20px;border:3px solid var(--pink-100)}
+
+/* ===== custom cursor ===== */
+.cursor-dot{
+  position:fixed;top:0;left:0;width:26px;height:26px;
+  margin:-13px 0 0 -13px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,var(--pink-400));
+  box-shadow:0 0 12px var(--pink-400),0 0 4px #fff inset;
+  pointer-events:none;z-index:99999;transition:transform .1s ease;
+  display:none;
+}
+@media (hover:hover) and (pointer:fine){ .cursor-dot{display:block} body{cursor:none} }
+@media (hover:none){ body{cursor:auto} }
+.cursor-dot.click{transform:scale(.6)}
+.spark{
+  position:fixed;pointer-events:none;z-index:99998;font-size:14px;
+  animation:sparkFade .8s ease forwards;will-change:transform,opacity;
+}
+@keyframes sparkFade{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-140%) scale(.2)}
+}
+
+/* =========================================================
+   พื้นหลังท้องฟ้า
+   ========================================================= */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.cloud{
+  position:absolute;background:#fff;border-radius:100px;opacity:.75;
+  filter:blur(.3px);box-shadow:0 18px 40px rgba(255,140,197,.18);
+}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud{width:170px;height:54px}
+.cloud::before{width:80px;height:80px;top:-34px;left:24px}
+.cloud::after{width:60px;height:60px;top:-24px;left:92px}
+.c1{top:8%;left:-200px;transform:scale(1.1);animation:drift 38s linear infinite}
+.c2{top:24%;left:-220px;transform:scale(.8);opacity:.6;animation:drift 52s linear infinite 6s}
+.c3{top:62%;left:-200px;transform:scale(1.3);opacity:.5;animation:drift 64s linear infinite 3s}
+.c4{top:80%;left:-200px;transform:scale(.7);opacity:.55;animation:drift 46s linear infinite 12s}
+@keyframes drift{to{left:120%}}
+
+.stars{position:absolute;inset:0}
+.star{position:absolute;color:#fff;filter:drop-shadow(0 0 4px var(--pink-300));animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+
+.floaties{position:absolute;inset:0}
+.floatie{position:absolute;bottom:-40px;font-size:22px;opacity:.9;animation:rise linear infinite;will-change:transform}
+@keyframes rise{
+  0%{transform:translateY(0) rotate(0);opacity:0}
+  12%{opacity:.95}
+  100%{transform:translateY(-112vh) rotate(360deg);opacity:0}
+}
+
+/* =========================================================
+   My Melody SVG (ฉีดด้วย JS) — สเกล/แอนิเมชัน
+   ========================================================= */
+.melody{width:100%;height:100%;overflow:visible}
+[data-melody]{display:inline-block}
+.melody-big{width:clamp(120px,30vw,210px);height:clamp(120px,30vw,210px);margin:0 auto;filter:drop-shadow(0 14px 22px var(--shadow))}
+.melody-big .melody{animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+.melody-big.dance .melody{animation:dance 1.4s ease-in-out infinite}
+@keyframes dance{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.06)}}
+.m-wave{transform-origin:70% 70%;animation:wave 1.6s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg)}}
+
+/* =========================================================
+   ปุ่มลอย
+   ========================================================= */
+.float-btn{
+  position:fixed;z-index:9000;width:54px;height:54px;border:none;border-radius:50%;
+  background:linear-gradient(145deg,#fff,var(--pink-200));
+  box-shadow:0 8px 18px var(--shadow),0 0 0 3px #fff inset;
+  font-size:24px;cursor:pointer;display:grid;place-items:center;
+  transition:transform .2s ease;
+}
+.float-btn:hover{transform:scale(1.12) rotate(8deg)}
+.float-btn:active{transform:scale(.92)}
+.music-btn{top:16px;right:16px}
+.music-btn .music-off{display:none}
+.music-btn.muted .music-on{display:none}
+.music-btn.muted .music-off{display:inline}
+.music-btn.playing{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 8px 18px var(--shadow),0 0 0 3px #fff inset}50%{box-shadow:0 8px 26px var(--pink-500),0 0 0 3px #fff inset}}
+
+/* dot nav */
+.dotnav{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:8000;display:flex;flex-direction:column;gap:12px}
+.dotnav button{width:12px;height:12px;border-radius:50%;border:2px solid var(--pink-400);background:transparent;cursor:pointer;padding:0;transition:.25s}
+.dotnav button.active{background:var(--pink-500);transform:scale(1.35);box-shadow:0 0 10px var(--pink-500)}
+@media (max-width:680px){.dotnav{display:none}}
+
+/* =========================================================
+   ฉาก 1 : กล่องของขวัญ
+   ========================================================= */
+.gate{
+  position:fixed;inset:0;z-index:9500;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(120% 120% at 50% 0%,#ffe3f1 0%,#ffc4e2 55%,#ffabd6 100%);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.gate.opened{opacity:0;transform:scale(1.15);pointer-events:none}
+.gate-inner{padding:20px;position:relative;z-index:2}
+.gate-pre{font-family:var(--font-cute);font-size:clamp(15px,4vw,20px);color:var(--ink-soft);letter-spacing:.5px;animation:fadeDown .8s both}
+.gate-name{font-family:var(--font-head);font-weight:800;letter-spacing:.5px;line-height:1.15;font-size:clamp(46px,15vw,104px);color:var(--pink-600);text-shadow:0 5px 0 #fff,0 10px 24px var(--shadow);margin:.05em 0 .3em;animation:popIn .7s .2s both}
+.gate-hint{margin-top:26px;font-family:var(--font-cute);font-size:clamp(15px,4vw,19px);color:var(--ink);animation:floaty 1.8s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{opacity:0;transform:scale(.5)}70%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+
+/* กล่องของขวัญ */
+.giftbox{
+  position:relative;width:clamp(180px,52vw,260px);height:clamp(180px,52vw,260px);
+  margin:10px auto 0;cursor:pointer;outline:none;
+  filter:drop-shadow(0 22px 30px var(--shadow));
+  animation:giftIdle 2.2s ease-in-out infinite;
+}
+.giftbox:focus-visible{outline:3px dashed var(--pink-600);outline-offset:10px;border-radius:18px}
+@keyframes giftIdle{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+.giftbox.shake{animation:giftShake .5s ease}
+@keyframes giftShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+.gift-body{
+  position:absolute;left:8%;bottom:0;width:84%;height:64%;
+  background:linear-gradient(160deg,var(--pink-400),var(--pink-500));
+  border-radius:14px;box-shadow:inset 0 -10px 24px rgba(0,0,0,.12),inset 0 6px 12px rgba(255,255,255,.4);
+  overflow:hidden;
+}
+.gift-ribbon-v{position:absolute;left:50%;top:0;width:18%;height:100%;transform:translateX(-50%);
+  background:linear-gradient(var(--pink-100),#fff);opacity:.95;box-shadow:0 0 10px rgba(255,255,255,.6)}
+.gift-shine{position:absolute;top:-40%;left:-30%;width:50%;height:180%;transform:rotate(20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:shine 3.4s linear infinite}
+@keyframes shine{0%{left:-60%}100%{left:160%}}
+.gift-lid{
+  position:absolute;left:2%;top:18%;width:96%;height:26%;
+  background:linear-gradient(160deg,var(--pink-300),var(--pink-400));
+  border-radius:12px;box-shadow:inset 0 6px 10px rgba(255,255,255,.45),0 6px 14px rgba(0,0,0,.12);
+  transform-origin:center bottom;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .5s;
+  z-index:3;
+}
+.gift-bow{position:absolute;left:50%;top:-30px;transform:translateX(-50%);width:90px;height:50px}
+.bow-l,.bow-r{position:absolute;top:0;width:40px;height:50px;background:var(--red-bow);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;box-shadow:inset -4px -4px 8px rgba(0,0,0,.15)}
+.bow-l{left:0;transform:rotate(-18deg) skewX(8deg)}
+.bow-r{right:0;transform:rotate(18deg) skewX(-8deg)}
+.bow-knot{position:absolute;left:50%;top:14px;width:22px;height:22px;transform:translateX(-50%);background:#ff6b85;border-radius:50%;box-shadow:inset 0 -3px 6px rgba(0,0,0,.2)}
+.gift-melody{position:absolute;left:50%;top:-6%;width:46%;height:46%;transform:translate(-50%,-30%);z-index:4;
+  opacity:0;transition:opacity .4s .3s,transform .6s cubic-bezier(.34,1.56,.64,1) .3s}
+.gift-shadow{position:absolute;left:14%;bottom:-18px;width:72%;height:22px;background:rgba(255,95,162,.35);filter:blur(8px);border-radius:50%}
+/* state opened */
+.giftbox.open .gift-lid{transform:translateY(-160%) rotate(-12deg);opacity:0}
+.giftbox.open .gift-melody{opacity:1;transform:translate(-50%,-78%)}
+
+.burst{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+
+/* =========================================================
+   sections ทั่วไป
+   ========================================================= */
+.section{
+  position:relative;z-index:2;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:80px 18px;gap:18px;
+}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.section-title{font-family:var(--font-head);font-weight:700;letter-spacing:.5px;line-height:1.25;font-size:clamp(28px,7vw,46px);color:var(--pink-600);text-shadow:0 3px 0 #fff,0 6px 16px var(--shadow)}
+.section-sub{font-family:var(--font-cute);color:var(--ink-soft);font-size:clamp(14px,3.6vw,18px);max-width:640px}
+.section-sub b{color:var(--pink-600)}
+
+/* ===== Hero ===== */
+.hero{gap:14px}
+.ribbon-tag{
+  font-family:var(--font-cute);font-size:clamp(14px,3.6vw,18px);color:#fff;
+  background:linear-gradient(90deg,var(--pink-400),var(--pink-500));
+  padding:8px 22px;border-radius:30px;box-shadow:0 8px 16px var(--shadow);
+  animation:wiggle 3s ease-in-out infinite;
+}
+@keyframes wiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.hero-title{display:flex;flex-direction:column;align-items:center;line-height:1.05;gap:4px}
+.hero-title .hi{font-family:var(--font-cute);font-size:clamp(18px,5vw,26px);color:var(--ink-soft)}
+.big-name{
+  font-family:var(--font-head);font-weight:800;letter-spacing:2px;line-height:1.2;font-size:clamp(70px,24vw,190px);
+  background:linear-gradient(180deg,var(--pink-300) 0%,var(--pink-400) 38%,var(--pink-500) 72%,var(--pink-600) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 18px var(--shadow));
+  animation:nameBounce 2.4s ease-in-out infinite;
+  line-height: 1.2;
+  padding-top: 0.11em;
+}
+@keyframes nameBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.03)}}
+.big-name::after{content:"💗";font-size:.3em;vertical-align:super;-webkit-text-fill-color:initial;margin-left:.1em}
+.hero-title .sub{font-family:var(--font-cute);font-size:clamp(16px,4.4vw,24px);color:var(--pink-600)}
+.hero-desc{font-family:var(--font-cute);font-size:clamp(15px,3.8vw,19px);color:var(--ink);line-height:1.7}
+.counter-card{
+  background:rgba(255,255,255,.7);backdrop-filter:blur(6px);border:2px dashed var(--pink-300);
+  border-radius:24px;padding:16px 28px;display:flex;flex-direction:column;gap:2px;box-shadow:0 10px 22px var(--shadow);
+}
+.counter-label{font-family:var(--font-cute);font-size:13px;color:var(--ink-soft)}
+.counter-num{font-family:var(--font-head);font-weight:800;font-size:clamp(40px,12vw,68px);color:var(--pink-600);line-height:1.1}
+.counter-unit{font-family:var(--font-cute);font-size:12px;color:var(--ink-soft)}
+.scroll-cue{font-family:var(--font-cute);color:var(--ink-soft);margin-top:10px;display:flex;flex-direction:column;align-items:center}
+.scroll-cue span{font-size:30px;animation:floaty 1.4s ease-in-out infinite;color:var(--pink-500)}
+
+/* ===== จดหมาย ===== */
+.letter{gap:24px}
+.envelope-wrap{width:min(560px,92vw);perspective:1200px}
+.paper{
+  position:relative;background:repeating-linear-gradient(var(--cream),var(--cream) 38px,#ffe3ef 39px,var(--cream) 40px);
+  border-radius:18px;padding:42px clamp(22px,6vw,46px);text-align:left;
+  box-shadow:0 20px 50px var(--shadow),0 0 0 2px #fff inset;
+  border:1px solid var(--pink-200);min-height:300px;
+}
+.paper::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--pink-400);border-radius:18px 0 0 18px}
+.paper-melody{position:absolute;top:-44px;right:18px;width:84px;height:84px}
+.paper-to{font-family:var(--font-head);font-weight:700;line-height:1.3;font-size:clamp(20px,5vw,28px);color:var(--pink-600);margin-bottom:14px}
+.typed{font-family:var(--font-cute);font-size:clamp(16px,4.2vw,20px);line-height:2;color:var(--ink);white-space:pre-wrap;min-height:1.6em}
+.typed .caret{display:inline-block;width:2px;height:1.05em;background:var(--pink-500);margin-left:1px;vertical-align:-2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.paper-sign{margin-top:18px;font-family:var(--font-cute);font-size:clamp(20px,5vw,26px);color:var(--pink-600);text-align:right;opacity:0;transition:opacity .6s}
+.paper-sign.show{opacity:1}
+
+/* ===== แกลเลอรี : coverflow ===== */
+.coverflow{position:relative;width:100%;max-width:1000px;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.cf-stage{position:relative;width:100%;height:clamp(300px,58vw,480px);perspective:1400px;overflow:hidden}
+.cf-card{
+  position:absolute;top:50%;left:50%;width:clamp(190px,42vw,300px);height:clamp(250px,56vw,400px);
+  margin:0;transform:translate(-50%,-50%);transition:transform .55s cubic-bezier(.4,1.3,.5,1),opacity .55s,filter .55s;
+  border-radius:18px;background:#fff;padding:12px 12px 40px;box-shadow:0 24px 48px rgba(255,61,139,.3);
+  cursor:pointer;will-change:transform;border:1px solid var(--pink-100);
+}
+.cf-card img{width:100%;height:100%;object-fit:cover;border-radius:10px;background:var(--pink-100)}
+.cf-card::after{content:"💗";position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:18px}
+.cf-btn{
+  flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;font-size:26px;line-height:1;
+  background:linear-gradient(145deg,#fff,var(--pink-200));color:var(--pink-600);box-shadow:0 8px 16px var(--shadow);z-index:5;
+  transition:transform .2s;
+}
+.cf-btn:hover{transform:scale(1.12)}
+.cf-btn:active{transform:scale(.9)}
+
+/* ===== แกลเลอรี : ผนัง masonry ===== */
+.photo-wall{
+  margin-top:40px;width:min(1100px,96vw);
+  columns:4 180px;column-gap:14px;
+}
+.pw-item{
+  break-inside:avoid;margin-bottom:14px;border-radius:16px;overflow:hidden;position:relative;cursor:pointer;
+  box-shadow:0 10px 22px rgba(255,61,139,.22);border:3px solid #fff;background:var(--pink-100);
+  opacity:0;transform:translateY(24px) scale(.96);transition:transform .6s ease,opacity .6s ease,box-shadow .3s;
+}
+.pw-item.in{opacity:1;transform:none}
+.pw-item:hover{box-shadow:0 16px 34px rgba(255,61,139,.4);transform:translateY(-4px) rotate(-1deg)}
+.pw-item img{width:100%;display:block}
+.pw-item::after{content:"💕";position:absolute;top:8px;right:10px;font-size:16px;opacity:0;transform:scale(.5);transition:.3s}
+.pw-item:hover::after{opacity:1;transform:scale(1)}
+@media (max-width:520px){.photo-wall{columns:2 130px}}
+
+/* ===== เกม ===== */
+.game{gap:14px}
+.game-hud{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hud-item{font-family:var(--font-cute);background:rgba(255,255,255,.78);border:2px solid var(--pink-200);border-radius:18px;padding:8px 16px;color:var(--ink);box-shadow:0 6px 14px var(--shadow);font-size:clamp(14px,3.6vw,17px)}
+.hud-item span{color:var(--pink-600);font-weight:700}
+.hud-item.best{border-style:dashed}
+.game-area{
+  position:relative;width:min(760px,96vw);height:clamp(360px,64vh,520px);margin-top:6px;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,236,245,.7));
+  border:3px dashed var(--pink-300);border-radius:26px;overflow:hidden;
+  box-shadow:inset 0 8px 24px rgba(255,140,197,.2);
+  display:grid;place-items:center;
+}
+.fall{position:absolute;top:-50px;font-size:34px;cursor:pointer;user-select:none;will-change:transform;
+  filter:drop-shadow(0 4px 6px var(--shadow));transition:transform .08s}
+.fall:active{transform:scale(.8)}
+.fall.pop{animation:popHeart .35s ease forwards;pointer-events:none}
+@keyframes popHeart{to{transform:scale(2.2);opacity:0}}
+.big-cute-btn{
+  font-family:var(--font-head);font-weight:700;letter-spacing:.5px;font-size:clamp(19px,4.6vw,24px);color:#fff;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--pink-400),var(--pink-600));
+  padding:14px 34px;border-radius:40px;box-shadow:0 12px 26px var(--shadow),0 0 0 4px #fff inset;
+  transition:transform .2s;
+}
+.big-cute-btn:hover{transform:translateY(-3px) scale(1.04)}
+.big-cute-btn:active{transform:scale(.95)}
+.game-reward{
+  position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;gap:10px;
+  background:radial-gradient(120% 120% at 50% 0%,rgba(255,255,255,.96),rgba(255,224,238,.96));
+  animation:popIn .5s both;
+}
+.game-reward h3{font-family:var(--font-head);font-weight:800;line-height:1.25;font-size:clamp(24px,6vw,36px);color:var(--pink-600)}
+.game-reward p{font-family:var(--font-cute);color:var(--ink);font-size:clamp(15px,4vw,19px);line-height:1.7;max-width:420px}
+
+/* ===== Finale ===== */
+.finale{gap:22px;min-height:100vh;background:radial-gradient(120% 120% at 50% 100%,rgba(255,200,225,.5),transparent)}
+.finale-title{margin-top:14px;font-family:var(--font-head);font-weight:800;letter-spacing:.5px;font-size:clamp(38px,11vw,80px);color:var(--pink-600);line-height:1.32;text-shadow:0 5px 0 #fff,0 10px 26px var(--shadow);animation:nameBounce 2.6s ease-in-out infinite}
+.finale-text{font-family:var(--font-cute);font-size:clamp(16px,4.2vw,22px);color:var(--ink);line-height:1.8}
+.finale-from{font-family:var(--font-cute);font-size:clamp(20px,5vw,28px);color:var(--pink-500)}
+
+/* =========================================================
+   Lightbox
+   ========================================================= */
+.lightbox{
+  position:fixed;inset:0;z-index:10000;background:rgba(122,59,93,.82);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:50px 16px;
+}
+.lightbox.show{display:flex;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.lb-figure{max-width:92vw;max-height:82vh;background:#fff;padding:10px;border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.lb-figure img{max-width:100%;max-height:78vh;border-radius:8px;object-fit:contain}
+.lb-close,.lb-nav{position:absolute;border:none;cursor:pointer;background:rgba(255,255,255,.92);color:var(--pink-600);border-radius:50%;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.lb-close{top:18px;right:18px;width:46px;height:46px;font-size:20px}
+.lb-nav{top:50%;transform:translateY(-50%);width:52px;height:52px;font-size:30px;line-height:1}
+.lb-prev{left:14px}.lb-next{right:14px}
+.lb-nav:hover,.lb-close:hover{background:#fff;transform:translateY(-50%) scale(1.1)}
+.lb-close:hover{transform:scale(1.1)}
+.lb-count{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font-family:var(--font-cute);background:rgba(255,95,162,.6);padding:4px 16px;border-radius:20px}
+
+/* fx canvas */
+.fx-canvas{position:fixed;inset:0;z-index:9700;pointer-events:none}
+
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important}
+  html{scroll-behavior:auto}
+}
